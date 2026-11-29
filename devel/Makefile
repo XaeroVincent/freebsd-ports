@@ -4610,6 +4610,7 @@
     SUBDIR += py-aws-sam-translator
     SUBDIR += py-aws-xray-sdk
     SUBDIR += py-awscli
+    SUBDIR += py-awscli2
     SUBDIR += py-awscrt
     SUBDIR += py-azure-ai-agents
     SUBDIR += py-azure-ai-projects
@@ -5460,6 +5461,7 @@
     SUBDIR += py-localstack
     SUBDIR += py-localstack-client
     SUBDIR += py-localstack-core
+    SUBDIR += py-localstub
     SUBDIR += py-locket
     SUBDIR += py-lockfile
     SUBDIR += py-logan
@@ -6689,7 +6691,7 @@
     SUBDIR += pylyzer
     SUBDIR += pymsteams
     SUBDIR += pyobfuscate
-    SUBDIR += pyotherside-qt5
+    SUBDIR += pyotherside
     SUBDIR += pyside6
     SUBDIR += pyside6-tools
     SUBDIR += pystring
