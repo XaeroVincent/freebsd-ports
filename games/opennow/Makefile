@@ -5,7 +5,7 @@ CATEGORIES=	games
 
 MAINTAINER=	tmp386@live.com
 COMMENT=	Open-source desktop client for NVIDIA GeForce NOW
-WWW=		https://github.com/OpenCloudGaming/OpenNOW
+WWW=		https://github.com/OpenCloudGaming/OpenNOW/
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -13,9 +13,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	only x86_64 has been considered so far
 
-BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers \
+BUILD_DEPENDS=	nasm:devel/nasm \
+		vulkan-headers>0:graphics/vulkan-headers \
 		wayland-protocols>=1.31:graphics/wayland-protocols
-LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
+LIB_DEPENDS=	libasound.so:audio/alsa-lib \
+		libavcodec.so:multimedia/ffmpeg \
 		libdbus-1.so:devel/dbus \
 		libdrm.so:graphics/libdrm \
 		libopus.so:audio/opus \
@@ -24,12 +26,13 @@ LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
 		libva.so:multimedia/libva \
 		libvulkan.so:graphics/vulkan-loader \
 		libwayland-client.so:graphics/wayland \
-		libxkbcommon.so:x11/libxkbcommon
+		libX11.so:x11/libX11 \
+		libXi.so:x11/libXi
 
 RUN_DEPENDS=	hicolor-icon-theme>0:misc/hicolor-icon-theme
 
-USES=		cargo cmake compiler:c++20-lang desktop-file-utils pkgconfig \
-		qt:6
+USES=		cargo cmake compiler:c++20-lang desktop-file-utils llvm:build \
+		pkgconfig qt:6
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	OpenCloudGaming
