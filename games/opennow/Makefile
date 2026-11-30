@@ -1,6 +1,6 @@
 PORTNAME=	opennow
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.5
+DISTVERSION=	1.0.6
 CATEGORIES=	games
 
 MAINTAINER=	tmp386@live.com
@@ -53,8 +53,8 @@ CMAKE_SOURCE_PATH=	${WRKSRC}/opennow-qt
 # make patch
 # make cargo-crates > ./streamer.txt
 # make cargo-crates \
-#   CARGO_CARGOLOCK=$PWD/work/OpenNOW-1.0.5/native/opennow-core/Cargo.lock \
-#   CARGO_CARGOTOML=$PWD/work/OpenNOW-1.0.5/native/opennow-core/Cargo.toml > ./core.txt
+#   CARGO_CARGOLOCK=$PWD/work/OpenNOW-1.0.6/native/opennow-core/Cargo.lock \
+#   CARGO_CARGOTOML=$PWD/work/OpenNOW-1.0.6/native/opennow-core/Cargo.toml > ./core.txt
 # make clean patch
 # cat ./streamer.txt ./core.txt \
 #   | grep -E '^(CARGO_CRATES=|[[:space:]]+)[A-Za-z0-9_.+-]+-[0-9]' \
