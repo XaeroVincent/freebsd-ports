@@ -107,7 +107,6 @@
     SUBDIR += bareos24-client
     SUBDIR += bareos24-server
     SUBDIR += bareos24-traymonitor
-    SUBDIR += barrier
     SUBDIR += bashtop
     SUBDIR += bastille
     SUBDIR += batmon
@@ -385,7 +384,6 @@
     SUBDIR += evhz
     SUBDIR += evisum
     SUBDIR += evtviewer
-    SUBDIR += exa
     SUBDIR += extipl
     SUBDIR += extrace-freebsd
     SUBDIR += eza
@@ -436,7 +434,6 @@
     SUBDIR += fpart
     SUBDIR += framework-system
     SUBDIR += framework-tool-tui
-    SUBDIR += frand
     SUBDIR += freebsd-bsdlabel
     SUBDIR += freebsd-fdisk
     SUBDIR += freebsd-rustdate
@@ -682,7 +679,6 @@
     SUBDIR += libmbus
     SUBDIR += libptytty
     SUBDIR += libsunacl
-    SUBDIR += libsysstat
     SUBDIR += libsysstat-qt6
     SUBDIR += libtpms
     SUBDIR += libtree
@@ -736,7 +732,6 @@
     SUBDIR += lxqt-policykit
     SUBDIR += lxqt-powermanagement
     SUBDIR += lxqt-qt6plugin
-    SUBDIR += lxqt-qtplugin
     SUBDIR += lxsplit
     SUBDIR += lxtask
     SUBDIR += lxterminal
@@ -1754,7 +1749,6 @@
     SUBDIR += yazi
     SUBDIR += ytop
     SUBDIR += z
-    SUBDIR += zbackup
     SUBDIR += zeitgeist
     SUBDIR += zellij
     SUBDIR += zelta

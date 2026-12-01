@@ -1557,7 +1557,6 @@
     SUBDIR += php86-tidy
     SUBDIR += phpbb3
     SUBDIR += phpfpmtop
-    SUBDIR += phpgroupware
     SUBDIR += phpmyfaq
     SUBDIR += phprecipebook
     SUBDIR += phpsysinfo
@@ -1814,7 +1813,6 @@
     SUBDIR += py-djangoql
     SUBDIR += py-djangorestframework
     SUBDIR += py-djangorestframework-csv
-    SUBDIR += py-djangorestframework-filters
     SUBDIR += py-djangorestframework-guardian
     SUBDIR += py-djangorestframework-xml
     SUBDIR += py-djangosaml2
@@ -1859,7 +1857,6 @@
     SUBDIR += py-flask-migrate
     SUBDIR += py-flask-moment
     SUBDIR += py-flask-mongoengine
-    SUBDIR += py-flask-oauthlib
     SUBDIR += py-flask-peewee
     SUBDIR += py-flask-principal
     SUBDIR += py-flask-restful
