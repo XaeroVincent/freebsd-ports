@@ -39,16 +39,20 @@
          let supported = requested == "auto"
              || self.video_backends().iter().any(|backend| {
                  backend.available
-@@ -245,7 +245,7 @@
+@@ -245,7 +245,11 @@
                          || (matches!(requested, "software" | "ffmpeg")
                              && backend.backend == "ffmpeg"))
              });
 -        #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
-+        #[cfg(not(any(target_os = "windows", target_os = "macos", any(target_os = "linux", target_os = "freebsd"))))]
++        #[cfg(not(any(
++            target_os = "windows",
++            target_os = "macos",
++            any(target_os = "linux", target_os = "freebsd")
++        )))]
          let supported = requested == "auto";
          if supported {
              Ok(())
-@@ -284,7 +284,7 @@
+@@ -284,7 +288,7 @@
              }
              if !cfg!(any(
                  target_os = "windows",
@@ -57,7 +61,7 @@
                  target_os = "macos"
              )) {
                  return Err(
-@@ -357,13 +357,13 @@
+@@ -357,13 +361,13 @@
                      audio_device: &audio_device,
                  },
                  frames.clone(),
@@ -73,7 +77,7 @@
                  _config.vulkan_device.clone(),
              )
              .inspect_err(|_| {
-@@ -383,7 +383,7 @@
+@@ -383,7 +387,7 @@
                  stream,
                  #[cfg(target_os = "windows")]
                  Arc::clone(&self.windows_bridge),
@@ -82,7 +86,7 @@
                  Arc::clone(&self.linux_software_fallback),
              )?;
              if self.paused.load(Ordering::Acquire) {
-@@ -403,7 +403,7 @@
+@@ -403,7 +407,7 @@
          response
              .recv_timeout(HOST_START_TIMEOUT)
              .map_err(|_| "native media host did not start on the UI thread".to_owned())??;
@@ -91,7 +95,7 @@
          if let Some(reason) = self.linux_selection.fallback_reason.clone() {
              let _ = feedback.send(MediaFeedback::BackendFallback {
                  from: "Linux Vulkan presentation",
-@@ -423,9 +423,9 @@
+@@ -423,9 +427,9 @@
              stream,
              #[cfg(target_os = "windows")]
              Arc::clone(&self.windows_bridge),
@@ -103,7 +107,7 @@
              Arc::clone(&self.linux_software_fallback),
          ) {
              Ok(session) => {
-@@ -454,7 +454,7 @@
+@@ -454,7 +458,7 @@
              )
              .supports_format(VideoCodec::H265, VideoPixelFormat::Y410, true)
          }
@@ -112,16 +116,20 @@
          {
              use opennow_streamer_platform_linux::{PixelFormat, VideoCodec};
              matches!(&self.mode, MediaRuntimeMode::Embedded { config, .. }
-@@ -464,7 +464,7 @@
+@@ -464,7 +468,11 @@
          {
              opennow_streamer_platform_macos::probe_h265_hdr_444_hardware()
          }
 -        #[cfg(not(any(target_os = "windows", target_os = "linux", target_os = "macos")))]
-+        #[cfg(not(any(target_os = "windows", any(target_os = "linux", target_os = "freebsd"), target_os = "macos")))]
++        #[cfg(not(any(
++            target_os = "windows",
++            any(target_os = "linux", target_os = "freebsd"),
++            target_os = "macos"
++        )))]
          false
      }
  
-@@ -524,9 +524,9 @@
+@@ -524,9 +532,9 @@
      use_macos_hardware: Arc<AtomicBool>,
      #[cfg(target_os = "windows")]
      windows_bridge: Arc<WindowsBridge>,
@@ -133,7 +141,7 @@
      linux_software_fallback: Arc<AtomicBool>,
  }
  
-@@ -572,11 +572,11 @@
+@@ -572,11 +580,11 @@
                          output.stop();
                      }
                      let requested_hardware = self.use_macos_hardware.load(Ordering::Acquire);
@@ -147,7 +155,7 @@
                      let requested_linux_hardware = false;
                      let mut startup_fallback = None;
                      let initialized = match initialize_output(
-@@ -720,7 +720,7 @@
+@@ -720,7 +728,7 @@
                              new_surface.visible, new_surface.screen_rect
                          );
                      }
@@ -156,7 +164,7 @@
                      let linux_hardware =
                          active.as_ref().is_some_and(ActiveOutput::is_linux_hardware);
                      let result = if let Some(output) = active.as_mut() {
-@@ -728,12 +728,17 @@
+@@ -728,12 +736,17 @@
                      } else {
                          Ok(())
                      };
@@ -176,7 +184,7 @@
                                  initialize_output(
                                      Arc::clone(&self.output),
                                      Some(&new_surface),
-@@ -873,11 +878,16 @@
+@@ -873,11 +886,16 @@
                          output.update_cursor(&update.bytes);
                      }
                  }
@@ -194,7 +202,7 @@
                              initialize_output(
                                  Arc::clone(&self.output),
                                  surface.as_ref(),
-@@ -1114,13 +1124,16 @@
+@@ -1114,13 +1132,16 @@
                                  }
                              }
                          }
@@ -212,7 +220,7 @@
                                      initialize_output(
                                          Arc::clone(&self.output),
                                          surface.as_ref(),
-@@ -1170,9 +1183,9 @@
+@@ -1170,9 +1191,9 @@
  pub fn create_runtime() -> Result<(MainThreadHost, MediaRuntime), String> {
      ensure_macos_main_thread()?;
      let use_macos_hardware = Arc::new(AtomicBool::new(use_hardware_backend()));
@@ -224,7 +232,7 @@
      if crate::HARDWARE_ONLY
          && (matches!(linux_selection.path, LinuxVideoPath::Software)
              || !linux_selection.use_vulkan_output)
-@@ -1186,7 +1199,7 @@
+@@ -1186,7 +1207,7 @@
                  .unwrap_or("hardware Vulkan presentation is unavailable")
          ));
      }
@@ -233,7 +241,7 @@
      let linux_software_fallback = Arc::new(AtomicBool::new(matches!(
          linux_selection.path,
          LinuxVideoPath::Software
-@@ -1204,9 +1217,9 @@
+@@ -1204,9 +1225,9 @@
              use_macos_hardware: Arc::clone(&use_macos_hardware),
              #[cfg(target_os = "windows")]
              windows_bridge: Arc::clone(&windows_bridge),
@@ -245,7 +253,7 @@
              linux_software_fallback: Arc::clone(&linux_software_fallback),
          },
          MediaRuntime {
-@@ -1217,9 +1230,9 @@
+@@ -1217,9 +1238,9 @@
              use_hardware: use_macos_hardware,
              #[cfg(target_os = "windows")]
              windows_bridge,
@@ -257,7 +265,7 @@
              linux_software_fallback,
              mode: MediaRuntimeMode::Standalone,
          },
-@@ -1296,7 +1309,7 @@
+@@ -1296,7 +1317,7 @@
                          }
                          HostCommand::AudioDevices(request) => {
                              let reply = &request.reply;
@@ -266,7 +274,7 @@
                              let devices = opennow_streamer_platform_linux::audio_output_devices()
                                  .map(|devices| {
                                      devices
-@@ -1323,7 +1336,7 @@
+@@ -1323,7 +1344,7 @@
                                  })
                                  .map_err(|error| error.to_string());
                              #[cfg(not(any(
@@ -275,7 +283,7 @@
                                  target_os = "windows",
                                  target_os = "macos",
                                  test
-@@ -1383,7 +1396,7 @@
+@@ -1383,7 +1404,7 @@
              host_output.stop_microphone();
              drop(microphone);
          });
@@ -284,7 +292,7 @@
      let linux_selection = crate::linux_backend::select_video_path();
      MediaRuntime {
          commands,
-@@ -1393,9 +1406,9 @@
+@@ -1393,9 +1414,9 @@
          use_hardware: Arc::new(AtomicBool::new(true)),
          #[cfg(target_os = "windows")]
          windows_bridge: Arc::new(WindowsBridge::new()),
@@ -296,7 +304,7 @@
          linux_software_fallback: Arc::new(AtomicBool::new(false)),
          mode: MediaRuntimeMode::Embedded { frames, config },
      }
-@@ -1416,9 +1429,9 @@
+@@ -1416,9 +1437,9 @@
  #[cfg(feature = "test-runtime")]
  pub fn create_test_runtime() -> (TestMediaRuntimeHost, MediaRuntime) {
      let use_macos_hardware = Arc::new(AtomicBool::new(false));
@@ -308,7 +316,7 @@
      let linux_software_fallback = Arc::new(AtomicBool::new(matches!(
          linux_selection.path,
          LinuxVideoPath::Software
-@@ -1469,7 +1482,7 @@
+@@ -1469,7 +1490,7 @@
                      HostCommand::ConfigureMacAv1 { reply, .. } => {
                          let _ = reply.send(Err("test media runtime has no decoder".to_owned()));
                      }
@@ -317,7 +325,7 @@
                      HostCommand::FallbackLinux { .. } => {}
                      HostCommand::Shutdown => break,
                  }
-@@ -1488,9 +1501,9 @@
+@@ -1488,9 +1509,9 @@
              use_hardware: use_macos_hardware,
              #[cfg(target_os = "windows")]
              windows_bridge,
@@ -329,7 +337,7 @@
              linux_software_fallback,
              mode: MediaRuntimeMode::Test,
          },
-@@ -1647,7 +1660,7 @@
+@@ -1647,7 +1668,7 @@
          assert_eq!(attempts.get(), 2);
      }
  
@@ -338,7 +346,7 @@
      #[test]
      fn hardware_only_runtime_rejects_explicit_software_settings_before_startup() {
          let (_graphics, frames) = crate::RenderThreadGraphics::new(|| {});
-@@ -1981,7 +1994,7 @@
+@@ -1981,7 +2002,7 @@
          runtime.shutdown();
      }
  
@@ -347,7 +355,7 @@
      #[test]
      fn hdr_444_without_shared_vulkan_device_never_falls_back_to_cpu() {
          let (_graphics, frames) = crate::RenderThreadGraphics::new(|| {});
-@@ -2153,7 +2166,7 @@
+@@ -2153,7 +2174,7 @@
          host.join().unwrap();
      }
  
@@ -356,7 +364,7 @@
      #[test]
      fn embedded_runtime_without_an_owner_disables_vulkan() {
          let (_graphics, frames) = crate::RenderThreadGraphics::new(|| {});
-@@ -2170,7 +2183,7 @@
+@@ -2170,7 +2191,7 @@
          runtime.shutdown();
      }
  

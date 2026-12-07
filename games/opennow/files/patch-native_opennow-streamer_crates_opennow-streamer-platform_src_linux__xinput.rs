@@ -63,7 +63,7 @@
              continue;
          }
          while unsafe { (xlib.XPending)(display) } > 0 {
-@@ -178,12 +216,48 @@
+@@ -178,12 +216,51 @@
              if cookie.extension != opcode || unsafe { (xlib.XGetEventData)(display, cookie) } == 0 {
                  continue;
              }
@@ -102,6 +102,9 @@
 +                        };
 +                    }
 +                    process_button(&state, logical_button(&map, detail), pressed);
++                    // One button sync follows once the queued raw transitions have drained,
++                    // even if this was the last tracked button.
++                    drag.request_untracked_check();
 +                }
 +            }
          }
@@ -113,7 +116,7 @@
          if x_revents & (libc::POLLERR | libc::POLLHUP | libc::POLLNVAL) != 0 {
              break;
          }
-@@ -241,9 +315,9 @@
+@@ -241,9 +318,9 @@
      raw: &xinput2::XIRawEvent,
      residual_x: &mut f64,
      residual_y: &mut f64,
@@ -125,7 +128,7 @@
      }
      match raw.evtype {
          xinput2::XI_RawMotion => {
-@@ -255,11 +329,12 @@
+@@ -255,11 +332,12 @@
              *residual_x -= f64::from(delta_x);
              *residual_y -= f64::from(delta_y);
              push_mouse_delta(&state.captured_input, delta_x, delta_y);
@@ -140,7 +143,7 @@
  }
  
  fn raw_motion(raw: &xinput2::XIRawEvent) -> (f64, f64) {
-@@ -286,24 +361,24 @@
+@@ -286,24 +364,24 @@
      result
  }
  
@@ -181,7 +184,7 @@
          }
      } else if matches!(detail, 4..=7) {
          return;
-@@ -335,6 +410,424 @@
+@@ -335,6 +413,458 @@
      }
  }
  
@@ -256,9 +259,8 @@
 +    }
 +    let mut down = HashSet::new();
 +    if !buttons.mask.is_null() {
-+        let mask = unsafe {
-+            std::slice::from_raw_parts(buttons.mask, buttons.mask_len.max(0) as usize)
-+        };
++        let mask =
++            unsafe { std::slice::from_raw_parts(buttons.mask, buttons.mask_len.max(0) as usize) };
 +        // X button number -> the stream's button number, matching process_button.
 +        for (detail, mapped) in [(1_usize, 1_u8), (2, 2), (3, 3), (8, 4), (9, 5)] {
 +            if mask
@@ -292,7 +294,11 @@
 +
 +    /// The bounds of `window` (a child of the root) clipped to the screen, or the whole screen
 +    /// when the window is unknown or too small to recenter inside.
-+    fn of_window(window: Option<(f64, f64, f64, f64)>, screen_width: f64, screen_height: f64) -> Self {
++    fn of_window(
++        window: Option<(f64, f64, f64, f64)>,
++        screen_width: f64,
++        screen_height: f64,
++    ) -> Self {
 +        let screen = Self {
 +            left: 0.0,
 +            top: 0.0,
@@ -318,7 +324,10 @@
 +    }
 +
 +    fn center(&self) -> (f64, f64) {
-+        ((self.left + self.right) / 2.0, (self.top + self.bottom) / 2.0)
++        (
++            (self.left + self.right) / 2.0,
++            (self.top + self.bottom) / 2.0,
++        )
 +    }
 +
 +    /// Whether the pointer is close enough to an edge that further movement would be clipped.
@@ -359,7 +368,12 @@
 +            )
 +        } != 0
 +        {
-+            geometry = Some((f64::from(x), f64::from(y), f64::from(width), f64::from(height)));
++            geometry = Some((
++                f64::from(x),
++                f64::from(y),
++                f64::from(width),
++                f64::from(height),
++            ));
 +        }
 +    }
 +    CaptureBounds::of_window(geometry, screen_width, screen_height)
@@ -375,6 +389,24 @@
 +    // remainders are kept apart from the raw path's.
 +    residual_x: f64,
 +    residual_y: f64,
++    /// A raw button transition was processed since the last completed button sync. The sampled
++    /// button state is checked once more after it even when no button is tracked any more, so a
++    /// button that was held without ever producing a raw press (for example a second button
++    /// pressed while the first was held) is found instead of being missed once the tracked set
++    /// empties and polling goes quiet.
++    check_untracked: bool,
++}
++
++impl DragFallback {
++    fn request_untracked_check(&mut self) {
++        self.check_untracked = true;
++    }
++
++    /// Whether a pointer sample is needed: while buttons are tracked, or once after a raw
++    /// button transition has been processed.
++    fn wants_sample(&self, tracked_buttons: bool) -> bool {
++        tracked_buttons || self.check_untracked
++    }
 +}
 +
 +/// Where the movement between two pointer samples comes from.
@@ -495,12 +527,12 @@
 +    fallback: &mut DragFallback,
 +    sync_buttons: bool,
 +) {
-+    if state
++    let tracked_buttons = !state
 +        .pressed_buttons
 +        .lock()
 +        .unwrap_or_else(std::sync::PoisonError::into_inner)
-+        .is_empty()
-+    {
++        .is_empty();
++    if !fallback.wants_sample(tracked_buttons) {
 +        *fallback = DragFallback::default();
 +        return;
 +    }
@@ -580,6 +612,8 @@
 +        // samples again afterwards.
 +        return;
 +    }
++    // This pass reaches the button sync: the check requested by a raw button transition is done.
++    fallback.check_untracked = false;
 +    // A second button pressed while the first is held produces no raw press either.
 +    for button in down.iter().copied() {
 +        if pressed_buttons.insert(button) {
@@ -601,12 +635,15 @@
 +            pressed: false,
 +        });
 +    }
++    if pressed_buttons.is_empty() {
++        *fallback = DragFallback::default();
++    }
 +}
 +
  fn release_pressed_buttons(state: &XInputState) {
      let mut pressed_buttons = state
          .pressed_buttons
-@@ -363,10 +856,90 @@
+@@ -363,10 +893,129 @@
  
  #[cfg(test)]
  mod tests {
@@ -666,19 +703,58 @@
 +        };
 +        // Movement raw motion already carried, or that raw motion will carry, is never sent as
 +        // a pointer delta; anything else is, so a pending button event cannot swallow it.
-+        assert_eq!(fallback_step(true, none, true), step(FallbackMotion::RawCarried, false));
-+        assert_eq!(fallback_step(false, motion, true), step(FallbackMotion::RawQueued, true));
-+        assert_eq!(fallback_step(false, none, true), step(FallbackMotion::Pointer, false));
-+        assert_eq!(fallback_step(false, none, false), step(FallbackMotion::Start, false));
++        assert_eq!(
++            fallback_step(true, none, true),
++            step(FallbackMotion::RawCarried, false)
++        );
++        assert_eq!(
++            fallback_step(false, motion, true),
++            step(FallbackMotion::RawQueued, true)
++        );
++        assert_eq!(
++            fallback_step(false, none, true),
++            step(FallbackMotion::Pointer, false)
++        );
++        assert_eq!(
++            fallback_step(false, none, false),
++            step(FallbackMotion::Start, false)
++        );
 +        // Queued raw motion holds back button changes even when earlier raw motion was already
 +        // handled, so a release cannot overtake the movement that preceded it.
-+        assert_eq!(fallback_step(true, motion, true), step(FallbackMotion::RawCarried, true));
++        assert_eq!(
++            fallback_step(true, motion, true),
++            step(FallbackMotion::RawCarried, true)
++        );
 +        // Queued raw button transitions hold back sampled button changes too: with a left
 +        // release then a right press queued, the sample sees only the right button down, and
 +        // acting on it would press right before left is released. They say nothing about
 +        // movement, so the pointer delta is still sent.
-+        assert_eq!(fallback_step(false, buttons, true), step(FallbackMotion::Pointer, true));
-+        assert_eq!(fallback_step(true, buttons, true), step(FallbackMotion::RawCarried, true));
++        assert_eq!(
++            fallback_step(false, buttons, true),
++            step(FallbackMotion::Pointer, true)
++        );
++        assert_eq!(
++            fallback_step(true, buttons, true),
++            step(FallbackMotion::RawCarried, true)
++        );
++    }
++
++    #[test]
++    fn a_sample_follows_every_raw_button_transition_even_with_nothing_tracked() {
++        use super::DragFallback;
++        let mut drag = DragFallback::default();
++        // Nothing tracked and nothing requested: stay quiet.
++        assert!(!drag.wants_sample(false));
++        // The first button's release empties the tracked set, but a second button may be held
++        // without ever having produced a raw press: one sample must still happen.
++        drag.request_untracked_check();
++        assert!(drag.wants_sample(false));
++        // It stays requested until a pass reaches the button sync (a deferred pass does not).
++        assert!(drag.wants_sample(false));
++        drag.check_untracked = false;
++        assert!(!drag.wants_sample(false));
++        // Tracked buttons are always sampled.
++        assert!(drag.wants_sample(true));
 +    }
 +
 +    #[test]

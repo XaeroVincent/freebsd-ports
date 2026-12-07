@@ -304,7 +304,7 @@
      #[test]
      fn pipewire_output_keeps_a_lead_ahead_of_the_reader() {
          let mut sink = pipewire_test_sink("sleep 5");
-@@ -1517,6 +1629,118 @@
+@@ -1517,6 +1629,124 @@
      }
  
      #[test]
@@ -315,10 +315,16 @@
 +        assert_eq!(clock.queued_samples(start), 0);
 +        clock.record_written(start, 2_000);
 +        assert_eq!(clock.queued_samples(start), 2_000);
-+        assert_eq!(clock.queued_samples(start + Duration::from_millis(400)), 1_200);
++        assert_eq!(
++            clock.queued_samples(start + Duration::from_millis(400)),
++            1_200
++        );
 +        // Writes queue behind what is already playing.
 +        clock.record_written(start + Duration::from_millis(400), 2_000);
-+        assert_eq!(clock.queued_samples(start + Duration::from_millis(400)), 3_200);
++        assert_eq!(
++            clock.queued_samples(start + Duration::from_millis(400)),
++            3_200
++        );
 +        // Once drained the queue is empty, and the next write starts from that moment.
 +        assert_eq!(clock.queued_samples(start + Duration::from_secs(5)), 0);
 +        clock.record_written(start + Duration::from_secs(5), 1_000);
@@ -423,7 +429,7 @@
      fn pipewire_transient_backpressure_preserves_pcm() {
          struct BackpressuredWriter {
              attempts: usize,
-@@ -1549,6 +1773,7 @@
+@@ -1549,6 +1779,7 @@
              &[0; 16],
              &AudioConfig::default().muted,
              &|| false,
@@ -431,11 +437,12 @@
          )
          .expect("temporary backpressure");
          assert_eq!(
-@@ -1568,12 +1793,26 @@
+@@ -1568,13 +1799,27 @@
          config
              .muted
              .store(true, std::sync::atomic::Ordering::Release);
 -        write_pipewire_pcm(&mut bytes, &samples, &[0; 16], &config.muted, &|| false)
+-            .expect("muted PCM");
 +        write_pipewire_pcm(
 +            &mut bytes,
 +            &samples,
@@ -444,11 +451,12 @@
 +            &|| false,
 +            &mut PlayoutClock::new(48_000, 2),
 +        )
-             .expect("muted PCM");
++        .expect("muted PCM");
          config
              .muted
              .store(false, std::sync::atomic::Ordering::Release);
 -        write_pipewire_pcm(&mut bytes, &samples, &[0; 16], &config.muted, &|| false)
+-            .expect("audible PCM");
 +        write_pipewire_pcm(
 +            &mut bytes,
 +            &samples,
@@ -457,10 +465,11 @@
 +            &|| false,
 +            &mut PlayoutClock::new(48_000, 2),
 +        )
-             .expect("audible PCM");
++        .expect("audible PCM");
          assert!(bytes[..24].iter().all(|value| *value == 0));
          let expected: Vec<_> = samples.into_iter().flat_map(f32::to_ne_bytes).collect();
-@@ -1607,8 +1846,15 @@
+         assert_eq!(&bytes[24..], expected);
+@@ -1607,8 +1852,15 @@
              bytes: Vec::new(),
              muted: &muted,
          };

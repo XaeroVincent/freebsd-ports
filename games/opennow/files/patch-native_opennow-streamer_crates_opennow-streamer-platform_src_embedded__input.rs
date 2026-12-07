@@ -36,7 +36,7 @@
          {
              let _ = (active, relative_mouse, window_handle);
              false
-@@ -197,12 +197,12 @@
+@@ -197,12 +197,16 @@
      }
  }
  
@@ -47,7 +47,11 @@
  }
  
 -#[cfg(any(target_os = "linux", target_os = "windows", test))]
-+#[cfg(any(any(target_os = "linux", target_os = "freebsd"), target_os = "windows", test))]
++#[cfg(any(
++    any(target_os = "linux", target_os = "freebsd"),
++    target_os = "windows",
++    test
++))]
  const fn raw_capture_enabled(active: bool, relative_mouse: bool) -> bool {
      active && relative_mouse
  }
