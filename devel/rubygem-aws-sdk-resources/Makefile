@@ -1,5 +1,5 @@
 PORTNAME=	aws-sdk-resources
-PORTVERSION=	3.287.0
+PORTVERSION=	3.289.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -326,6 +326,7 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-osis>=1<2:devel/rubygem-aws-sdk-osis \
 		rubygem-aws-sdk-outposts>=1<2:devel/rubygem-aws-sdk-outposts \
 		rubygem-aws-sdk-partnercentralaccount>=1<2:devel/rubygem-aws-sdk-partnercentralaccount \
+		rubygem-aws-sdk-partnercentralanalytics>=1<2:devel/rubygem-aws-sdk-partnercentralanalytics \
 		rubygem-aws-sdk-partnercentralbenefits>=1<2:devel/rubygem-aws-sdk-partnercentralbenefits \
 		rubygem-aws-sdk-partnercentralchannel>=1<2:devel/rubygem-aws-sdk-partnercentralchannel \
 		rubygem-aws-sdk-partnercentralmarketing>=1<2:devel/rubygem-aws-sdk-partnercentralmarketing \
@@ -427,6 +428,7 @@ RUN_DEPENDS=	rubygem-aws-sdk-abusesignal>=1<2:devel/rubygem-aws-sdk-abusesignal 
 		rubygem-aws-sdk-ssmquicksetup>=1<2:devel/rubygem-aws-sdk-ssmquicksetup \
 		rubygem-aws-sdk-ssmsap>=1<2:devel/rubygem-aws-sdk-ssmsap \
 		rubygem-aws-sdk-ssoadmin>=1<2:devel/rubygem-aws-sdk-ssoadmin \
+		rubygem-aws-sdk-startups>=1<2:devel/rubygem-aws-sdk-startups \
 		rubygem-aws-sdk-states>=1<2:devel/rubygem-aws-sdk-states \
 		rubygem-aws-sdk-storagegateway>=1<2:devel/rubygem-aws-sdk-storagegateway \
 		rubygem-aws-sdk-supplychain>=1<2:devel/rubygem-aws-sdk-supplychain \

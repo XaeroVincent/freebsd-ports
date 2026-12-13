@@ -1,6 +1,5 @@
 PORTNAME=	ungoogled-chromium
-PORTVERSION=	157.0.8103.78
-PORTREVISION=	2
+PORTVERSION=	159.0.8154.58
 PULSEMV=	16
 PULSEV=		${PULSEMV}.1
 UGVERSION=	${DISTVERSION}-1
@@ -133,6 +132,7 @@ GN_ARGS+=	enable_widevine=true \
 		moc_qt5_path="${QT_TOOLDIR}/moc" \
 		optimize_webui=true \
 		toolkit_views=true \
+		use_alloc_token=false \
 		use_allocator_shim=false \
 		use_aura=true \
 		use_custom_libcxx=true \

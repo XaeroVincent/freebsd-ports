@@ -1,6 +1,6 @@
 PORTNAME=	qbittorrent
 DISTVERSION=	5.3.1
-PORTREVISION=	1
+PORTREVISION=	3
 CATEGORIES=	net-p2p
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${PORTNAME}-${PORTVERSION}
 
@@ -57,7 +57,7 @@ DEBUG_CMAKE_BOOL=	debug
 DBUS_CMAKE_BOOL=	DBUS
 
 PYTHON_DESC=		Install Python to support some plugin functionality
-PYTHON_USES=		python:run
+PYTHON_USES=		python:3.13+,run
 
 .include <bsd.port.options.mk>
 

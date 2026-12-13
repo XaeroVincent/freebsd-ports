@@ -3228,7 +3228,6 @@ x11-fonts/noto-sans-symbols-basic|x11-fonts/noto-sans-symbols|2024-05-13|Remove 
 x11-fonts/noto-sans-symbols-extra|x11-fonts/noto-sans-symbols|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-sans-symbols instead
 x11-fonts/noto-serif-basic|x11-fonts/noto-serif|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-serif instead
 x11-fonts/noto-serif-extra|x11-fonts/noto-serif|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-serif instead
-sysutils/vector||2024-05-15|Has expired: Unmaintained in tree and broken for months
 irc/sic||2024-05-15|Has expired: Last upstream release was in 2001 and no upstream WWW
 x11/wmctrl|x11/wmctrl-fork|2024-05-18|Forked due to the upstream being no longer available; the port had no maintainer
 devel/tarpaulin|devel/cargo-tarpaulin|2024-05-19|Rename port and package to reflect that this is a Cargo plugin
@@ -5711,7 +5710,6 @@ devel/cpp-netlib||2026-10-04|Broken for more than a year and upstream is inactiv
 devel/eclipse-titan||2026-10-04|Broken for more than a year in tree
 dns/dog||2026-10-04|Broken for years in tree and upstream is inactive
 games/frogatto||2026-10-04|Broken for than a year in tree
-lang/intel-compute-runtime||2026-10-04|Broken for than a year in tree
 math/xlapack||2026-10-04|Broken for than a year in tree
 net-p2p/libtorrent-rasterbar||2026-10-04|Broken for than a year in tree and no consumers left
 sysutils/twmn||2026-10-04|Broken for more than a year in tree
@@ -5924,3 +5922,13 @@ x11-toolkits/p5-Gtk2-Ex-Utils||2026-12-06|Has expired: Unmaintained upstream
 print/ql570|print/brother-ql570|2026-12-07|Rename to clarify the purpose of the port better
 x11-toolkits/gstreamer1-plugins-qt5||2026-12-07|Has expired: Qt5 is EOL and this port has no known consumers
 x11-fonts/p5-Font-TTFMetrics||2026-12-07|Has expired: Upstream unmaintained and no consumers in the tree
+multimedia/phonon-vlc@qt5||2026-12-09|Unflavorize, Qt5 flavor is not needed anymore
+multimedia/phonon-vlc@qt6|multimedia/phonon-vlc|2026-12-09|Unflavorize
+databases/pecl-memcache|databases/php-memcache|2026-12-09|PECL is deprecated. Migrate databases/pecl-memcache to databases/php-memcache
+graphics/openjpeg15|graphics/openjpeg|2026-12-09|Remove obsoleted port. Use graphics/openjpeg instead
+graphics/urho3d||2026-12-10|Has expired: Project was archived upstream on 2023-01-25
+devel/rubygem-cms_scanner||2026-12-11|Removed, indirectly depends on vulnerable and expired www/rubygem-addressable28
+devel/rubygem-opt_parse_validator||2026-12-11|Removed, depends on vulnerable and expired www/rubygem-addressable28
+www/rubygem-addressable28|www/rubygem-addressable|2026-12-11|Has expired: This version has a vulnerability (CVE-2026-35611)
+print/pdfmixtool@qt5||2026-12-12|Unflavorize, Qt5 support was removed with the 1.2.0 release
+print/pdfmixtool@qt6|print/pdfmixtool|2026-12-12|Unflavorize

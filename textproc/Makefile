@@ -187,6 +187,7 @@
     SUBDIR += elasticsearch8
     SUBDIR += elasticsearch94
     SUBDIR += elasticsearch95
+    SUBDIR += elasticsearch96
     SUBDIR += en-aspell
     SUBDIR += en-hunspell
     SUBDIR += en-mythes
@@ -371,6 +372,7 @@
     SUBDIR += kibana93
     SUBDIR += kibana94
     SUBDIR += kibana95
+    SUBDIR += kibana96
     SUBDIR += kmfl-european-latin
     SUBDIR += kmfl-khmer
     SUBDIR += kmfl-sil-ezra
@@ -1554,6 +1556,7 @@
     SUBDIR += py-mdx_wikilink_plus
     SUBDIR += py-meilisearch
     SUBDIR += py-merge3
+    SUBDIR += py-meteorjson
     SUBDIR += py-mf2py
     SUBDIR += py-mike
     SUBDIR += py-misaka

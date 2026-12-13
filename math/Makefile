@@ -595,6 +595,7 @@
     SUBDIR += octave-forge-doctest
     SUBDIR += octave-forge-drafting
     SUBDIR += octave-forge-dsppack
+    SUBDIR += octave-forge-dynamicprops
     SUBDIR += octave-forge-econometrics
     SUBDIR += octave-forge-fda
     SUBDIR += octave-forge-femoctave
@@ -614,6 +615,7 @@
     SUBDIR += octave-forge-gnuplot
     SUBDIR += octave-forge-gsl
     SUBDIR += octave-forge-hdf5oct
+    SUBDIR += octave-forge-hgsetget
     SUBDIR += octave-forge-ident
     SUBDIR += octave-forge-image
     SUBDIR += octave-forge-informationtheory
@@ -664,6 +666,7 @@
     SUBDIR += octave-forge-octproj
     SUBDIR += octave-forge-odbc
     SUBDIR += octave-forge-odebvp
+    SUBDIR += octave-forge-onsas
     SUBDIR += octave-forge-optics
     SUBDIR += octave-forge-optim
     SUBDIR += octave-forge-optiminterp
@@ -671,6 +674,7 @@
     SUBDIR += octave-forge-parallel
     SUBDIR += octave-forge-parts
     SUBDIR += octave-forge-pde1dm
+    SUBDIR += octave-forge-peico
     SUBDIR += octave-forge-piqp
     SUBDIR += octave-forge-pkg-octave-doc
     SUBDIR += octave-forge-plot
@@ -681,6 +685,7 @@
     SUBDIR += octave-forge-pythonic
     SUBDIR += octave-forge-quaternion
     SUBDIR += octave-forge-queueing
+    SUBDIR += octave-forge-raspi
     SUBDIR += octave-forge-rf
     SUBDIR += octave-forge-rtree
     SUBDIR += octave-forge-secs1d
@@ -708,6 +713,7 @@
     SUBDIR += octave-forge-tsa
     SUBDIR += octave-forge-velas
     SUBDIR += octave-forge-video
+    SUBDIR += octave-forge-vrml
     SUBDIR += octave-forge-websockets
     SUBDIR += octave-forge-zenity
     SUBDIR += octave-forge-zeromq
@@ -1091,6 +1097,7 @@
     SUBDIR += py-mpmath
     SUBDIR += py-munkres
     SUBDIR += py-narwhals
+    SUBDIR += py-narwhals-dask
     SUBDIR += py-ndindex
     SUBDIR += py-ndonnx
     SUBDIR += py-networkx

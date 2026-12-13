@@ -276,6 +276,7 @@
     SUBDIR += h2o
     SUBDIR += habari
     SUBDIR += hedgedoc
+    SUBDIR += heimdall-dashboard
     SUBDIR += hiawatha
     SUBDIR += hiawatha-monitor
     SUBDIR += homepage
@@ -569,6 +570,7 @@
     SUBDIR += nginx-module-iconv
     SUBDIR += nginx-module-ip-anon
     SUBDIR += nginx-module-ip2location
+    SUBDIR += nginx-module-ip2proxy
     SUBDIR += nginx-module-json-status
     SUBDIR += nginx-module-let
     SUBDIR += nginx-module-link
@@ -577,6 +579,7 @@
     SUBDIR += nginx-module-memc
     SUBDIR += nginx-module-modsecurity3
     SUBDIR += nginx-module-mogilefs
+    SUBDIR += nginx-module-nats
     SUBDIR += nginx-module-naxsi
     SUBDIR += nginx-module-nchan
     SUBDIR += nginx-module-ndk
@@ -602,7 +605,9 @@
     SUBDIR += nginx-module-syslog5424
     SUBDIR += nginx-module-tarantool
     SUBDIR += nginx-module-upload
+    SUBDIR += nginx-module-upload-progress
     SUBDIR += nginx-module-upstream-check
+    SUBDIR += nginx-module-video-thumbextractor
     SUBDIR += nginx-module-vod
     SUBDIR += nginx-module-vts
     SUBDIR += nginx-module-websockify
@@ -2214,7 +2219,6 @@
     SUBDIR += rubygem-acts-as-taggable-on
     SUBDIR += rubygem-acts_as_taggable
     SUBDIR += rubygem-addressable
-    SUBDIR += rubygem-addressable28
     SUBDIR += rubygem-adsf
     SUBDIR += rubygem-akami
     SUBDIR += rubygem-amazon-ecs
