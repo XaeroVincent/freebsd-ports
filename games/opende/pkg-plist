@@ -1,0 +1,5 @@
+bin/opende
+bin/opende-editor
+bin/opende-ucc
+share/pixmaps/opende.png
+@dir %%DATADIR%%

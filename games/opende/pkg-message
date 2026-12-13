@@ -1,0 +1,21 @@
+[
+{ type: install
+  message: <<EOM
+OpenDE does not include the Deus Ex game data. Copy the contents of an
+installed Deus Ex (GOTY 1112fm) or the 1002f demo so that the System, Maps,
+Textures, Sounds and Music directories exist, in one of these places
+(searched in this order):
+
+  1. the directory named by the DEUSEX_GAME_DATA environment variable
+  2. a "game-data" directory next to the executable
+  3. a Steam install of Deus Ex in the default Steam directories
+  4. %%DATADIR%%
+
+Settings and saved games are kept in ~/.local/share/deusex.
+
+  opende                         # title screen
+  opende 01_NYC_UNATCOIsland     # load a map
+  opende-editor <map>            # editor (work in progress)
+EOM
+}
+]

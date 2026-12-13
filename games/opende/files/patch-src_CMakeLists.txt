@@ -1,0 +1,46 @@
+--- src/CMakeLists.txt.orig	2026-11-16 09:28:03.000000000 -0800
++++ src/CMakeLists.txt	2026-11-18 01:56:44.536350000 -0800
+@@ -1,6 +1,6 @@ set(DEUSEX_WARNINGS
+ set(DEUSEX_WARNINGS
+   -Wall -Wextra -Wpedantic -Walloca -Wcast-align -Wcast-qual
+-  -Wconversion -Wdouble-promotion -Werror -Wformat=2
++  -Wconversion -Wdouble-promotion -Wformat=2
+   -Wimplicit-fallthrough -Winit-self -Wnon-virtual-dtor
+   -Wold-style-cast -Woverloaded-virtual
+   -Wredundant-decls -Wshadow -Wsign-conversion -Wsuggest-override
+@@ -38,7 +38,7 @@ target_include_directories(dx-engine PUBLIC ${CMAKE_CU
+ )
+ add_library(dx-engine STATIC ${DX_ENGINE_SOURCES})
+ target_include_directories(dx-engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+-target_link_libraries(dx-engine PUBLIC miniaudio SDL2::SDL2-static)
++target_link_libraries(dx-engine PUBLIC miniaudio SDL2::SDL2)
+ if(WIN32)
+   target_link_libraries(dx-engine PUBLIC ws2_32)
+ endif()
+@@ -50,7 +50,7 @@ add_executable(deusex ${DX_GAME_SOURCES})
+ 
+ file(GLOB DX_GAME_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/game/*.cc)
+ add_executable(deusex ${DX_GAME_SOURCES})
+-target_link_libraries(deusex PRIVATE dx-render SDL2::SDL2-static SDL2::SDL2main)
++target_link_libraries(deusex PRIVATE dx-render SDL2::SDL2 SDL2::SDL2main)
+ if(DX_NETWORKING)
+   file(GLOB DX_NET_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/net/*.cc)
+   add_library(dx-net STATIC ${DX_NET_SOURCES})
+@@ -98,7 +98,7 @@ if(NOT EMSCRIPTEN)
+ if(NOT EMSCRIPTEN)
+   file(GLOB DX_UCC_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/ucc/*.cc)
+   add_executable(ucc ${DX_UCC_SOURCES})
+-  target_link_libraries(ucc PRIVATE dx-compiler SDL2::SDL2-static)
++  target_link_libraries(ucc PRIVATE dx-compiler SDL2::SDL2)
+   target_compile_definitions(ucc PRIVATE DEUSEX_GAME_DATA="${DEUSEX_GAME_DATA}")
+   target_link_options(ucc PRIVATE -static-libstdc++ -static-libgcc)
+   list(APPEND DX_TARGETS ucc)
+@@ -107,7 +107,7 @@ if(DX_EDITOR_SOURCES)
+ file(GLOB DX_EDITOR_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/editor/*.cc)
+ if(DX_EDITOR_SOURCES)
+   add_executable(deused ${DX_EDITOR_SOURCES})
+-  target_link_libraries(deused PRIVATE dx-render dx-compiler imgui imguizmo SDL2::SDL2-static SDL2::SDL2main)
++  target_link_libraries(deused PRIVATE dx-render dx-compiler imgui imguizmo SDL2::SDL2 SDL2::SDL2main)
+   target_include_directories(deused SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/vendor/icons)
+   target_compile_definitions(deused PRIVATE DEUSEX_GAME_DATA="${DEUSEX_GAME_DATA}")
+   target_link_options(deused PRIVATE -static-libstdc++ -static-libgcc)

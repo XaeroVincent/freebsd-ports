@@ -1,0 +1,36 @@
+--- CMakeLists.txt.orig	2026-12-09 07:25:20.000000000 -0800
++++ CMakeLists.txt	2026-12-13 05:27:24.985799000 -0800
+@@ -37,10 +37,7 @@ set(BUILD_SHARED_LIBS OFF)
+ set(BUILD_SHARED_LIBS OFF)
+ 
+ # SDL2
+-set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+-set(SDL_STATIC ON CACHE BOOL "" FORCE)
+-set(SDL_TEST OFF CACHE BOOL "" FORCE)
+-add_subdirectory(${CMAKE_SOURCE_DIR}/vendor/SDL2-2.32.10 SYSTEM)
++find_package(SDL2 CONFIG REQUIRED)
+ 
+ if(EMSCRIPTEN)
+     add_compile_options(-fwasm-exceptions)
+@@ -73,7 +70,7 @@ target_include_directories(imgui SYSTEM PUBLIC ${CMAKE
+     ${CMAKE_SOURCE_DIR}/vendor/imgui/backends/imgui_impl_opengl3.cpp
+ )
+ target_include_directories(imgui SYSTEM PUBLIC ${CMAKE_SOURCE_DIR}/vendor/imgui ${CMAKE_SOURCE_DIR}/vendor/imgui/backends)
+-target_link_libraries(imgui PUBLIC SDL2::SDL2-static)
++target_link_libraries(imgui PUBLIC SDL2::SDL2)
+ if(UNIX AND NOT APPLE)
+     find_package(X11)
+     if(X11_FOUND)
+@@ -113,8 +110,10 @@ endif()
+ endif()
+ 
+ # Catch
+-add_library(Catch2 STATIC ${CMAKE_SOURCE_DIR}/vendor/catch-3.16.0/catch_amalgamated.cpp)
+-target_include_directories(Catch2 SYSTEM PUBLIC ${CMAKE_SOURCE_DIR}/vendor/catch-3.16.0)
++if(NOT SKIP_UT)
++    add_library(Catch2 STATIC ${CMAKE_SOURCE_DIR}/vendor/catch-3.16.0/catch_amalgamated.cpp)
++    target_include_directories(Catch2 SYSTEM PUBLIC ${CMAKE_SOURCE_DIR}/vendor/catch-3.16.0)
++endif()
+ 
+ # Add targets
+ add_subdirectory(src)
