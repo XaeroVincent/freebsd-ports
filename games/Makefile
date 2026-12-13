@@ -707,6 +707,7 @@
     SUBDIR += openbve
     SUBDIR += opencity
     SUBDIR += openclonk
+    SUBDIR += opende
     SUBDIR += openenroth
     SUBDIR += openfodder
     SUBDIR += opengfx
