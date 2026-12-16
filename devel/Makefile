@@ -1088,8 +1088,8 @@
     SUBDIR += ikos
     SUBDIR += imake
     SUBDIR += immanent-checker
-    SUBDIR += impeccable
     SUBDIR += immer
+    SUBDIR += impeccable
     SUBDIR += imtui
     SUBDIR += include-what-you-use
     SUBDIR += indi
@@ -4334,7 +4334,6 @@
     SUBDIR += pecl-uuid
     SUBDIR += pecl-uv
     SUBDIR += pecl-vld
-    SUBDIR += pecl-xdebug
     SUBDIR += pecl-yac
     SUBDIR += pecl-yaconf
     SUBDIR += pecl-zookeeper
@@ -4361,6 +4360,7 @@
     SUBDIR += php-pie
     SUBDIR += php-raphf
     SUBDIR += php-swoole
+    SUBDIR += php-xdebug
     SUBDIR += php82-ffi
     SUBDIR += php82-gettext
     SUBDIR += php82-intl
@@ -5866,6 +5866,7 @@
     SUBDIR += py-pure-sasl
     SUBDIR += py-purl
     SUBDIR += py-py
+    SUBDIR += py-py-build-cmake
     SUBDIR += py-py-deviceid
     SUBDIR += py-py-key-value-aio
     SUBDIR += py-py-partiql-parser
@@ -6118,6 +6119,7 @@
     SUBDIR += py-python-ptrace
     SUBDIR += py-python-rapidjson
     SUBDIR += py-python-sbom
+    SUBDIR += py-python-sbom-backend
     SUBDIR += py-python-semantic-release
     SUBDIR += py-python-socketio
     SUBDIR += py-python-statsd
