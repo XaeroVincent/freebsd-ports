@@ -1,4 +1,4 @@
-TIMESTAMP = 1797164577
+TIMESTAMP = 1797653659
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/aead-0.5.2.crate) = d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0
@@ -1021,5 +1021,5 @@ SHA256 (rust/crates/zvariant-4.2.0.crate) = 2084290ab9a1c471c38fc524945837734fbf
 SIZE (rust/crates/zvariant-4.2.0.crate) = 82180
 SHA256 (zortos293-rust-sdl2-8c812c4a0087eaf664a11a844634200cebe9afb8_GH0.tar.gz) = 295fd01540c069bdcb2b384cee794c7d8a209eca18c17685c0887d5929f87267
 SIZE (zortos293-rust-sdl2-8c812c4a0087eaf664a11a844634200cebe9afb8_GH0.tar.gz) = 359278
-SHA256 (OpenCloudGaming-OpenNOW-v1.0.7_GH0.tar.gz) = 0128f32258c7c2f66614333f8ef39b7db1dfce183232c4e91f8cae9a33e2fa33
-SIZE (OpenCloudGaming-OpenNOW-v1.0.7_GH0.tar.gz) = 28330736
+SHA256 (OpenCloudGaming-OpenNOW-v1.0.8_GH0.tar.gz) = a2f1c3f8a29fb919b4490648994d204e9c9c144f93736218a385ab73fb21aafb
+SIZE (OpenCloudGaming-OpenNOW-v1.0.8_GH0.tar.gz) = 28338835
