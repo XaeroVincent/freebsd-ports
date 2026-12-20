@@ -1,5 +1,5 @@
-TIMESTAMP = 1797346498
-SHA256 (go/misc_fabric/fabric-v1.4.607/v1.4.607.mod) = 19f535e93f56780d4d544647a00c69100d9db60df3ee6ab359da6bfa5f58c7f8
-SIZE (go/misc_fabric/fabric-v1.4.607/v1.4.607.mod) = 8135
-SHA256 (go/misc_fabric/fabric-v1.4.607/v1.4.607.zip) = 72b09781fe14eb5445609e54d85cdf7a811ee5f350e048ea9fa4750ace92240b
-SIZE (go/misc_fabric/fabric-v1.4.607/v1.4.607.zip) = 21975317
+TIMESTAMP = 1797697919
+SHA256 (go/misc_fabric/fabric-v1.4.619/v1.4.619.mod) = 19f535e93f56780d4d544647a00c69100d9db60df3ee6ab359da6bfa5f58c7f8
+SIZE (go/misc_fabric/fabric-v1.4.619/v1.4.619.mod) = 8135
+SHA256 (go/misc_fabric/fabric-v1.4.619/v1.4.619.zip) = 98aa3599d5b04bb1efb1a7b21f20a352d56caaa4f224b4ae174cab29524991bf
+SIZE (go/misc_fabric/fabric-v1.4.619/v1.4.619.zip) = 22025607
