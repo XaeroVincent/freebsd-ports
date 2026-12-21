@@ -8837,6 +8837,7 @@
     SUBDIR += sonarqube-community
     SUBDIR += sope
     SUBDIR += sord
+    SUBDIR += spack
     SUBDIR += spago
     SUBDIR += span
     SUBDIR += spark
@@ -8905,6 +8906,7 @@
     SUBDIR += talloc243
     SUBDIR += talloc244
     SUBDIR += talloc250
+    SUBDIR += talloc260
     SUBDIR += task
     SUBDIR += taskctl
     SUBDIR += taskflow
