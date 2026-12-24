@@ -916,6 +916,7 @@
     SUBDIR += gitty
     SUBDIR += gitu
     SUBDIR += gitui
+    SUBDIR += gklib
     SUBDIR += glab
     SUBDIR += glab-tui
     SUBDIR += glade
@@ -5660,7 +5661,6 @@
     SUBDIR += py-optype
     SUBDIR += py-orca
     SUBDIR += py-ordered-set
-    SUBDIR += py-ordereddict
     SUBDIR += py-orderedmultidict
     SUBDIR += py-orderly-set
     SUBDIR += py-orjson
