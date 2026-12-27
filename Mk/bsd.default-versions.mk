@@ -20,7 +20,7 @@ LOCALBASE?=	/usr/local
 .  for lang in APACHE BDB COROSYNC EBUR128 EMACS FIREBIRD FORTRAN FPC GCC \
 	GHOSTSCRIPT GL GO GUILE IMAGEMAGICK JAVA KDE_PLASMA LAZARUS LIBRSVG2 \
 	LINUX LLVM LUA LUAJIT MONO MYSQL NINJA NODEJS OPENLDAP PERL5 PGSQL PHP \
-	PYCRYPTOGRAPHY PYTHON PYTHON2 RUBY RUST SAMBA SSL TCLTK VARNISH VINYL
+	PYCRYPTOGRAPHY PYTHON RUBY RUST SAMBA SSL TCLTK VARNISH VINYL
 .    if defined(${lang}_DEFAULT)
 ERROR+=	"The variable ${lang}_DEFAULT is set and it should only be defined through DEFAULT_VERSIONS+=${lang:tl}=${${lang}_DEFAULT} in /etc/make.conf"
 .    endif
@@ -131,7 +131,7 @@ MYSQL_DEFAULT?=		8.4
 NINJA_DEFAULT?=		ninja
 # Possible value: 22, 24, 26, current, lts (Note: current = 26 and lts = 24)
 NODEJS_DEFAULT?=	lts
-# Possible value: 25, 26, 27
+# Possible values: 26, 27
 OPENLDAP_DEFAULT?=	26
 # Possible values: 5.40, 5.42, 5.44, devel
 .  if !exists(${LOCALBASE}/bin/perl) || (!defined(_PORTS_ENV_CHECK) && \
