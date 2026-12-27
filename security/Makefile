@@ -63,6 +63,7 @@
     SUBDIR += bsmtrace
     SUBDIR += bsmtrace3
     SUBDIR += bumblebee
+    SUBDIR += burpsuite
     SUBDIR += bzrtp
     SUBDIR += c-siphash
     SUBDIR += ca_root_nss
@@ -384,6 +385,7 @@
     SUBDIR += mac-robber
     SUBDIR += mailzu
     SUBDIR += makepasswd
+    SUBDIR += maltego
     SUBDIR += maltrail
     SUBDIR += masscan
     SUBDIR += mate-pam-helper
