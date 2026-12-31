@@ -36,7 +36,6 @@
     SUBDIR += binbloom
     SUBDIR += binclock
     SUBDIR += binocle
-    SUBDIR += biosfont-demos
     SUBDIR += birthday
     SUBDIR += blogwatcher
     SUBDIR += bogosort
@@ -243,7 +242,6 @@
     SUBDIR += kdeedu-data
     SUBDIR += kdeutils
     SUBDIR += kenny
-    SUBDIR += kf5-purpose
     SUBDIR += kf6-purpose
     SUBDIR += kgeography
     SUBDIR += kimi-code
@@ -433,7 +431,6 @@
     SUBDIR += pecl-timezonedb
     SUBDIR += perkeep
     SUBDIR += pfm
-    SUBDIR += php82-calendar
     SUBDIR += php83-calendar
     SUBDIR += php84-calendar
     SUBDIR += php85-calendar
@@ -546,7 +543,6 @@
     SUBDIR += py-ibm-watsonx-ai
     SUBDIR += py-icoextract
     SUBDIR += py-immich-model
-    SUBDIR += py-insightface
     SUBDIR += py-instructor
     SUBDIR += py-ipyfastscape
     SUBDIR += py-jiwer

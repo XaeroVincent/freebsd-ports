@@ -723,7 +723,6 @@
     SUBDIR += openrct2
     SUBDIR += opensfx
     SUBDIR += opensonic
-    SUBDIR += openspades
     SUBDIR += openssn
     SUBDIR += opensurge
     SUBDIR += openttd
@@ -854,7 +853,6 @@
     SUBDIR += redeclipse-data16
     SUBDIR += redeclipse16
     SUBDIR += redorblack
-    SUBDIR += regoth
     SUBDIR += reminiscence
     SUBDIR += rescue
     SUBDIR += retroarch
@@ -1051,7 +1049,6 @@
     SUBDIR += wordwarvi
     SUBDIR += worldofpadman
     SUBDIR += wtf
-    SUBDIR += wxlauncher
     SUBDIR += xasteroids
     SUBDIR += xbat
     SUBDIR += xbill
@@ -1158,7 +1155,6 @@
     SUBDIR += zangband
     SUBDIR += zatacka
     SUBDIR += zaz
-    SUBDIR += zdoom
     SUBDIR += zhlt
     SUBDIR += zoom
     SUBDIR += ztrack

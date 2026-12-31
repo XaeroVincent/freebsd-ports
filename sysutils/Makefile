@@ -121,9 +121,6 @@
     SUBDIR += bchunk
     SUBDIR += beadm
     SUBDIR += beats8
-    SUBDIR += beats91
-    SUBDIR += beats92
-    SUBDIR += beats93
     SUBDIR += beats94
     SUBDIR += beats95
     SUBDIR += beats96
@@ -134,7 +131,6 @@
     SUBDIR += bhyvemgr
     SUBDIR += bhyvemgrd
     SUBDIR += bin
-    SUBDIR += biosfont
     SUBDIR += bkpupsd
     SUBDIR += bksh
     SUBDIR += bkt
@@ -638,8 +634,6 @@
     SUBDIR += kdialog
     SUBDIR += keyboard-daemon
     SUBDIR += keyd
-    SUBDIR += kf5-baloo
-    SUBDIR += kf5-kwallet
     SUBDIR += kf6-baloo
     SUBDIR += kf6-kuserfeedback
     SUBDIR += kf6-kwallet
@@ -712,9 +706,6 @@
     SUBDIR += logrotate
     SUBDIR += logstalgia
     SUBDIR += logstash8
-    SUBDIR += logstash91
-    SUBDIR += logstash92
-    SUBDIR += logstash93
     SUBDIR += logstash94
     SUBDIR += logstash95
     SUBDIR += logstash96
@@ -1015,8 +1006,6 @@
     SUBDIR += pfstat
     SUBDIR += pftables
     SUBDIR += pftop
-    SUBDIR += php82-fileinfo
-    SUBDIR += php82-posix
     SUBDIR += php83-fileinfo
     SUBDIR += php83-posix
     SUBDIR += php84-fileinfo
@@ -1510,6 +1499,7 @@
     SUBDIR += testdisk
     SUBDIR += tflint
     SUBDIR += thefish
+    SUBDIR += thunar-disk-usage-plugin
     SUBDIR += tiempo
     SUBDIR += timelimit
     SUBDIR += timemon

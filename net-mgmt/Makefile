@@ -304,7 +304,6 @@
     SUBDIR += peering-manager
     SUBDIR += pftabled
     SUBDIR += php-fpm_exporter
-    SUBDIR += php82-snmp
     SUBDIR += php83-snmp
     SUBDIR += php84-snmp
     SUBDIR += php85-snmp
@@ -353,7 +352,6 @@
     SUBDIR += py-pysmi
     SUBDIR += py-pysnmp
     SUBDIR += py-pysnmp-mibs
-    SUBDIR += py-pyzabbix
     SUBDIR += py-snmp_passpersist
     SUBDIR += py-snmpclitools
     SUBDIR += py-zabbix-utils

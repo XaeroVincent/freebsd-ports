@@ -47,7 +47,6 @@
     SUBDIR += eijiro-fpw
     SUBDIR += epwutil
     SUBDIR += fcitx-anthy
-    SUBDIR += fcitx-skk
     SUBDIR += fcitx5-anthy
     SUBDIR += fcitx5-cskk
     SUBDIR += fcitx5-hazkey
@@ -219,7 +218,6 @@
     SUBDIR += p5-Text-Kakasi
     SUBDIR += p5-Text-MeCab
     SUBDIR += p5-Unicode-Japanese
-    SUBDIR += p5-WWW-2ch
     SUBDIR += p5-WWW-MobileCarrierJP
     SUBDIR += p5-nkf
     SUBDIR += pejv-fpw
@@ -296,7 +294,6 @@
     SUBDIR += web1913-fpw
     SUBDIR += webalizer
     SUBDIR += wordnet-fpw
-    SUBDIR += wordpress
     SUBDIR += wwasw-fpw
     SUBDIR += xpdf
     SUBDIR += xshodou

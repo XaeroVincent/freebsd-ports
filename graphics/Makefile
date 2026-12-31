@@ -60,7 +60,6 @@
     SUBDIR += alizams
     SUBDIR += aloadimage
     SUBDIR += alpng
-    SUBDIR += ampasACES-container
     SUBDIR += ampasCTL
     SUBDIR += animorph
     SUBDIR += ansilove
@@ -422,10 +421,6 @@
     SUBDIR += kdegraphics-thumbnailers
     SUBDIR += kdiagram-qt6
     SUBDIR += kealib
-    SUBDIR += kf5-kimageformats
-    SUBDIR += kf5-kplotting
-    SUBDIR += kf5-kquickcharts
-    SUBDIR += kf5-prison
     SUBDIR += kf6-kimageformats
     SUBDIR += kf6-kplotting
     SUBDIR += kf6-kquickcharts
@@ -852,8 +847,6 @@
     SUBDIR += php-facedetect
     SUBDIR += php-geos
     SUBDIR += php-qrencode
-    SUBDIR += php82-exif
-    SUBDIR += php82-gd
     SUBDIR += php83-exif
     SUBDIR += php83-gd
     SUBDIR += php84-exif

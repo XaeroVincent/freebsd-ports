@@ -115,8 +115,6 @@
     SUBDIR += jlog
     SUBDIR += jrobin
     SUBDIR += kbibtex
-    SUBDIR += kdb
-    SUBDIR += kexi
     SUBDIR += keydb
     SUBDIR += kividb
     SUBDIR += kyotocabinet
@@ -209,8 +207,6 @@
     SUBDIR += mysql2610-client
     SUBDIR += mysql2610-server
     SUBDIR += mysql2pgsql
-    SUBDIR += mysql80-client
-    SUBDIR += mysql80-server
     SUBDIR += mysql84-client
     SUBDIR += mysql84-server
     SUBDIR += mysql97-client
@@ -629,18 +625,6 @@
     SUBDIR += php-redis
     SUBDIR += php-tarantool
     SUBDIR += php-xapian
-    SUBDIR += php82-dba
-    SUBDIR += php82-mysqli
-    SUBDIR += php82-odbc
-    SUBDIR += php82-pdo
-    SUBDIR += php82-pdo_dblib
-    SUBDIR += php82-pdo_firebird
-    SUBDIR += php82-pdo_mysql
-    SUBDIR += php82-pdo_odbc
-    SUBDIR += php82-pdo_pgsql
-    SUBDIR += php82-pdo_sqlite
-    SUBDIR += php82-pgsql
-    SUBDIR += php82-sqlite3
     SUBDIR += php83-dba
     SUBDIR += php83-mysqli
     SUBDIR += php83-odbc
@@ -835,9 +819,6 @@
     SUBDIR += py-flask-sqlalchemy30
     SUBDIR += py-gdbm
     SUBDIR += py-geoalchemy2
-    SUBDIR += py-harlequin
-    SUBDIR += py-harlequin-mysql
-    SUBDIR += py-harlequin-postgres
     SUBDIR += py-hiredis
     SUBDIR += py-influxdb
     SUBDIR += py-kyotocabinet

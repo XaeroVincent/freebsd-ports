@@ -18,7 +18,6 @@
     SUBDIR += avidemux-cli
     SUBDIR += avidemux-plugins
     SUBDIR += avidemux-qt5
-    SUBDIR += baka-mplayer
     SUBDIR += bcmatroska2
     SUBDIR += bino
     SUBDIR += bitstream
@@ -59,7 +58,6 @@
     SUBDIR += ffdec
     SUBDIR += ffmpeg
     SUBDIR += ffmpeg-netint
-    SUBDIR += ffmpeg3
     SUBDIR += ffmpeg4
     SUBDIR += ffmpegthumbnailer
     SUBDIR += ffms2
@@ -142,7 +140,6 @@
     SUBDIR += kdemultimedia-ffmpegthumbs
     SUBDIR += kdenlive
     SUBDIR += kew
-    SUBDIR += kf5-kmediaplayer
     SUBDIR += kodi
     SUBDIR += kodi-addon-inputstream.adaptive
     SUBDIR += kodi-addon-peripheral.joystick

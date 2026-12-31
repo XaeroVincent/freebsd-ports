@@ -478,10 +478,8 @@
     SUBDIR += perdition
     SUBDIR += pflogsumm
     SUBDIR += pfqueue
-    SUBDIR += php82-imap
     SUBDIR += php83-imap
     SUBDIR += phplist
-    SUBDIR += phpmailer
     SUBDIR += phpmailer6
     SUBDIR += phpmailer7
     SUBDIR += pine-pgp-filters
@@ -764,7 +762,6 @@
     SUBDIR += sympa
     SUBDIR += t-prot
     SUBDIR += tarpitd
-    SUBDIR += textmail
     SUBDIR += thunderbird
     SUBDIR += thunderbird-dictionaries
     SUBDIR += thunderbird-esr

@@ -272,7 +272,6 @@
     SUBDIR += keyprint
     SUBDIR += keysmith
     SUBDIR += keyward
-    SUBDIR += kf5-kdesu
     SUBDIR += kf6-kdesu
     SUBDIR += kgpg
     SUBDIR += klee
@@ -446,6 +445,7 @@
     SUBDIR += op
     SUBDIR += open-vulnerability-cli
     SUBDIR += openbao
+    SUBDIR += openbao-plugin-auth-github
     SUBDIR += openbsm
     SUBDIR += openca-ocspd
     SUBDIR += openconnect
@@ -790,7 +790,6 @@
     SUBDIR += pam_script
     SUBDIR += pam_search_list
     SUBDIR += pam_ssh_agent
-    SUBDIR += pam_ssh_agent_auth
     SUBDIR += pam_u2f
     SUBDIR += pam_worker
     SUBDIR += pam_yubico
@@ -850,8 +849,6 @@
     SUBDIR += pgpin
     SUBDIR += php-lbuchs-webauthn
     SUBDIR += php-mcrypt
-    SUBDIR += php82-filter
-    SUBDIR += php82-sodium
     SUBDIR += php83-filter
     SUBDIR += php83-sodium
     SUBDIR += php84-filter
