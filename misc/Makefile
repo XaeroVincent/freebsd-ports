@@ -61,6 +61,7 @@
     SUBDIR += cloc
     SUBDIR += clpbar
     SUBDIR += code2prompt
+    SUBDIR += codewhale
     SUBDIR += codex
     SUBDIR += colibri
     SUBDIR += colortail
@@ -234,6 +235,7 @@
     SUBDIR += iselect
     SUBDIR += iso-codes
     SUBDIR += jargon
+    SUBDIR += jcode
     SUBDIR += jojodiff
     SUBDIR += json-tui
     SUBDIR += kbdscan
@@ -736,7 +738,6 @@
     SUBDIR += py-xgrammar
     SUBDIR += pyobd
     SUBDIR += pytorch
-    SUBDIR += qbrew
     SUBDIR += qlas
     SUBDIR += qlcplus
     SUBDIR += qman

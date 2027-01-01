@@ -979,7 +979,6 @@
     SUBDIR += patchelf
     SUBDIR += pax-utils
     SUBDIR += pbimaker
-    SUBDIR += pc-networkmanager
     SUBDIR += pcapfix
     SUBDIR += pciutils
     SUBDIR += pcpustat
@@ -1194,7 +1193,6 @@
     SUBDIR += qjail54
     SUBDIR += qlogtools
     SUBDIR += qmk_hid
-    SUBDIR += qsudo
     SUBDIR += qt5-qtdiag
     SUBDIR += qt5-qtpaths
     SUBDIR += qt5-qtplugininfo
@@ -1478,7 +1476,6 @@
     SUBDIR += tailspin
     SUBDIR += tarbsd-builder
     SUBDIR += tarsnap
-    SUBDIR += tarsnap-gui
     SUBDIR += tarsnap-periodic
     SUBDIR += tartarus
     SUBDIR += taws
@@ -1525,7 +1522,6 @@
     SUBDIR += treetop
     SUBDIR += triton
     SUBDIR += truenas-mcp
-    SUBDIR += trueos-libqt5
     SUBDIR += try-rs
     SUBDIR += ts
     SUBDIR += tty-clock

@@ -1,5 +1,6 @@
 PORTNAME=	jstrack
-PORTVERSION=	3.4.0
+DISTVERSION=	3.4.0
+PORTREVISION=	2
 CATEGORIES=	science
 MASTER_SITES=	https://jstrack.org/${PORTNAME}/downloads/ \
 		LOCAL/bofh/${PORTNAME}
@@ -15,7 +16,11 @@ LICENSE_TEXT=	It is and always will be free, and [Jim Graham] wrote it...\
 		so don't charge money for it, and don't claim that you wrote it
 LICENSE_PERMS=	dist-sell pkg-sell auto-accept
 
-RUN_DEPENDS=	dtplite:devel/tcllib tcltls>0:devel/tcltls
+DEPRECATED=	Upstream site gone (domain now unrelated), no package builds, HTTP updates broken since 2019 per its own HISTORY
+EXPIRATION_DATE=2027-01-31
+
+RUN_DEPENDS=	dtplite:devel/tcllib \
+		tcl${TCL_VER:R}-tcltls>0:devel/tcltls@tcl${TCL_VER:R}
 
 WRKSRC=		${WRKDIR}/${PORTNAME}
 USES=		tk
